@@ -314,13 +314,13 @@ message ProtoBufCard {
   string name = 1;
   ProtoBufCardType card_type = 2;
   ProtoBufCardSubtype card_subtype = 3;
-  ProtoBufEnergyType energy_type = 4;
+  optional ProtoBufEnergyType energy_type = 4;
 
   // Pokemon-specific static properties
   optional int32 max_hp = 5;
   optional string evolves_from = 6;
-  ProtoBufEnergyType weakness = 7;
-  ProtoBufEnergyType resistance = 8;
+  optional ProtoBufEnergyType weakness = 7;
+  optional ProtoBufEnergyType resistance = 8;
   optional int32 retreat_cost = 9;
   optional int32 number_of_prize_cards_on_knockout = 10;
   repeated ProtoBufAttack attacks = 11;
