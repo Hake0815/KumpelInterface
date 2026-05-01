@@ -171,6 +171,7 @@ enum ProtoBufGameInteractionDataType {
   GAME_INTERACTION_DATA_TYPE_ATTACK_DATA = 4;
   GAME_INTERACTION_DATA_TYPE_WINNER_DATA = 5;
   GAME_INTERACTION_DATA_TYPE_SELECT_FROM_DATA = 6;
+  GAME_INTERACTION_DATA_TYPE_ABILITY_DATA = 7;
 }
 
 enum ProtoBufActionOnSelection {
@@ -411,6 +412,10 @@ message ProtoBufAttackData {
   ProtoBufAttack attack = 1;
 }
 
+message ProtoBufAbilityData {
+  ProtoBufAbility ability = 1;
+}
+
 message ProtoBufWinnerData {
   ProtoBufPlayerState winner = 1;
   string message = 2;
@@ -430,6 +435,7 @@ message ProtoBufGameInteractionData {
     ProtoBufAttackData attack_data = 6;
     ProtoBufWinnerData winner_data = 7;
     ProtoBufSelectFromData select_from_data = 8;
+    ProtoBufAbilityData ability_data = 9;
   }
 }
 
