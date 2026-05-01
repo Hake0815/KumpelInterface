@@ -167,11 +167,10 @@ enum ProtoBufGameInteractionDataType {
   GAME_INTERACTION_DATA_TYPE_MULLIGAN_DATA = 0;
   GAME_INTERACTION_DATA_TYPE_NUMBER_DATA = 1;
   GAME_INTERACTION_DATA_TYPE_TARGET_DATA = 2;
-  GAME_INTERACTION_DATA_TYPE_CONDITIONAL_TARGET_DATA = 3;
-  GAME_INTERACTION_DATA_TYPE_INTERACTION_CARD_DATA = 4;
-  GAME_INTERACTION_DATA_TYPE_ATTACK_DATA = 5;
-  GAME_INTERACTION_DATA_TYPE_WINNER_DATA = 6;
-  GAME_INTERACTION_DATA_TYPE_SELECT_FROM_DATA = 7;
+  GAME_INTERACTION_DATA_TYPE_INTERACTION_CARD_DATA = 3;
+  GAME_INTERACTION_DATA_TYPE_ATTACK_DATA = 4;
+  GAME_INTERACTION_DATA_TYPE_WINNER_DATA = 5;
+  GAME_INTERACTION_DATA_TYPE_SELECT_FROM_DATA = 6;
 }
 
 enum ProtoBufActionOnSelection {
@@ -395,17 +394,13 @@ message ProtoBufNumberData {
 }
 
 message ProtoBufTargetData {
-  int32 number_of_targets = 1;
-  repeated int32 possible_targets = 2;
-  ProtoBufActionOnSelection target_action = 3;
-  ProtoBufActionOnSelection remainder_action = 4;
-}
-
-message ProtoBufConditionalTargetData {
   repeated int32 possible_targets = 1;
-  ProtoBufConditionalTargetQuery conditional_target_query = 2;
-  ProtoBufActionOnSelection target_action = 3;
-  ProtoBufActionOnSelection remainder_action = 4;
+  ProtoBufActionOnSelection target_action = 2;
+  ProtoBufActionOnSelection remainder_action = 3;
+  oneof target_to_choose {
+    int32 number_of_targets = 4;
+    ProtoBufConditionalTargetQuery conditional_target_query = 5;
+  }
 }
 
 message ProtoBufInteractionCardData {
@@ -423,7 +418,6 @@ message ProtoBufWinnerData {
 
 message ProtoBufSelectFromData {
   ProtoBufSelectFrom select_from = 1;
-  repeated int32 selection_source = 2;
 }
 
 message ProtoBufGameInteractionData {
@@ -432,11 +426,10 @@ message ProtoBufGameInteractionData {
     ProtoBufMulliganData mulligan_data = 2;
     ProtoBufNumberData number_data = 3;
     ProtoBufTargetData target_data = 4;
-    ProtoBufConditionalTargetData conditional_target_data = 5;
-    ProtoBufInteractionCardData interaction_card_data = 6;
-    ProtoBufAttackData attack_data = 7;
-    ProtoBufWinnerData winner_data = 8;
-    ProtoBufSelectFromData select_from_data = 9;
+    ProtoBufInteractionCardData interaction_card_data = 5;
+    ProtoBufAttackData attack_data = 6;
+    ProtoBufWinnerData winner_data = 7;
+    ProtoBufSelectFromData select_from_data = 8;
   }
 }
 
