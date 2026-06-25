@@ -310,7 +310,7 @@ message ProtoBufInstructionData {
   }
 }
 
-message ProtoBufCard {
+message ProtoBufCardStatic {
   // Static card data properties
   string name = 1;
   ProtoBufCardType card_type = 2;
@@ -318,27 +318,30 @@ message ProtoBufCard {
   optional ProtoBufEnergyType energy_type = 4;
 
   // Pokemon-specific static properties
-  optional int32 max_hp = 5;
   optional string evolves_from = 6;
-  optional ProtoBufEnergyType weakness = 7;
-  optional ProtoBufEnergyType resistance = 8;
-  optional int32 retreat_cost = 9;
-  optional int32 number_of_prize_cards_on_knockout = 10;
   repeated ProtoBufAttack attacks = 11;
   optional ProtoBufAbility ability = 12;
-  repeated ProtoBufPokemonEffectType pokemon_effects = 13;
-  repeated ProtoBufPokemonTurnTrait pokemon_turn_traits = 14;
 
   // Trainer-specific static properties
   repeated ProtoBufInstruction instructions = 15;
   repeated ProtoBufCondition conditions = 16;
 
-  // Energy-specific static properties
-  repeated ProtoBufEnergyType provided_energy = 17;
-  optional int32 attached_to = 18;
-
-  // Current state properties
+  // Static state properties
   optional int32 deck_id = 19;
+}
+
+message ProtoBufCardDynamic {
+  // Pokemon-specific mutable properties
+  optional int32 max_hp = 5;
+  optional ProtoBufEnergyType weakness = 7;
+  optional ProtoBufEnergyType resistance = 8;
+  optional int32 retreat_cost = 9;
+  optional int32 number_of_prize_cards_on_knockout = 10;
+  repeated ProtoBufPokemonEffectType pokemon_effects = 13;
+  repeated ProtoBufPokemonTurnTrait pokemon_turn_traits = 14;
+
+  // Energy-specific mutable properties
+  repeated ProtoBufEnergyType provided_energy = 17;
 
   // Pokemon-specific current state
   optional int32 current_damage = 20;
@@ -349,8 +352,9 @@ message ProtoBufCard {
 }
 
 message ProtoBufCardState {
-  ProtoBufCard card = 1;
-  ProtoBufPosition position = 2;
+  int32 deck_id = 1;
+  ProtoBufCardDynamic card_dynamic = 2;
+  ProtoBufPosition position = 3;
 }
 
 message ProtoBufPlayerState {
@@ -373,6 +377,12 @@ message ProtoBufGameState {
   ProtoBufPlayerState self_state = 3;
   ProtoBufPlayerState opponent_state = 4;
   repeated ProtoBufCardState card_states = 5;
+  repeated ProtoBufCardStatic card_static_upserts = 6;
+}
+
+message ProtoBufGameInitialization {
+  repeated ProtoBufCardStatic card_statics = 1;
+  ProtoBufGameState initial_state = 2;
 }
 
 message ProtoBufConditionalTargetQuery {
